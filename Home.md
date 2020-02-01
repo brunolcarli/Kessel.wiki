@@ -16,4 +16,4 @@ Docs and guides
 
 * **Consultas**:
     - [Queries](https://github.com/brunolcarli/Kessel/wiki/Queries)
-    - [Mutations]()
+    - [Mutations](https://github.com/brunolcarli/Kessel/wiki/Mutations)
