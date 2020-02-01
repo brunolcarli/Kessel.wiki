@@ -15,5 +15,5 @@ Docs and guides
     - [Tecnologias]() `to-do`
 
 * **Consultas**:
-    - [Queries]()
+    - [Queries](https://github.com/brunolcarli/Kessel/wiki/Queries)
     - [Mutations]()
