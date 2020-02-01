@@ -13,6 +13,7 @@ Docs and guides
 * **Sistema**
     - [Arquitetura]() `to-do`
     - [Tecnologias]() `to-do`
+    - [Items](https://github.com/brunolcarli/Kessel/wiki/Items)
 
 * **Consultas**:
     - [Queries](https://github.com/brunolcarli/Kessel/wiki/Queries)
