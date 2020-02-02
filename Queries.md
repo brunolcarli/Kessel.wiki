@@ -143,6 +143,42 @@ Resposta:
 }
 ```
 
+### Filtros
+
+- `discordId` : **string**
+- `isDead` : **Boolean**
+
+Exemplo:
+
+Retorna um profile específico
+
+```js
+query{
+  profiles(discordId: "<@521431723272175656>"){
+    edges{
+      node{
+        discordId
+	life
+      }
+    }
+  }
+}
+```
+
+Retorna os jogadores mortos
+```js
+query{
+  profiles(isDead: false){
+    edges{
+      node{
+        discordId
+	life
+      }
+    }
+  }
+}
+```
+
 <hr />
 
 ## items
@@ -182,6 +218,27 @@ Resposta:
           }
         }
       ]
+    }
+  }
+}
+```
+
+### Filtros
+
+- `name` : **String**
+
+Exemplo:
+
+Busca um item chamado Silvertape
+
+```js
+query{
+  items(name: "Silvertape"){
+    edges{
+      node{
+        name
+        description
+      }
     }
   }
 }
@@ -254,6 +311,27 @@ Resposta:
 }
 ```
 
+### Filtros
+
+- `zoneReference_Icontains` : **String**
+
+Exemplo:
+
+Busca por uma zona que contenha "anha" em sua referência
+
+```js
+query{
+  zones(zoneReference_Icontains: "anha"){
+    edges{
+      node{
+        zoneReference
+      }
+    }
+  }
+}
+```
+
+
 <hr />
 
 ## areas
@@ -309,6 +387,26 @@ Resposta:
           }
         }
       ]
+    }
+  }
+}
+```
+
+### Filtros
+
+- `zoneReference_Icontains` : **string**
+
+Busca as áreas de uma zona que contenha "Mont" em sua referência
+
+```js
+query{
+  areas(zoneReference_Icontains: "Mont"){
+    edges{
+      node{
+        areaReference
+        areaRowMaxSize
+        areaColumnMaxSize
+      }
     }
   }
 }
