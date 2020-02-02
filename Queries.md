@@ -36,7 +36,7 @@ Exemplo de requisição:
 
 
 ```js
-query{
+query profiles{
   profiles{
     edges{
       node{
@@ -57,9 +57,10 @@ query{
         bag{
           edges{
             node{
-              id
-              name
-              description
+              item{
+                name
+              }
+              stock
             }
           }
         }
@@ -77,11 +78,11 @@ Resposta:
       "edges": [
         {
           "node": {
-            "actualArea": {
-              "areaColumnMaxSize": 5,
-              "areaReference": "Montanha 1",
-              "areaRowMaxSize": 5
-            },
+            "id": "UHJvZmlsZVR5cGU6MQ==",
+            "discordId": "foo",
+            "expEarned": 0,
+            "isDead": false,
+            "life": 100,
             "actualPosition": [
               2,
               1
@@ -89,52 +90,62 @@ Resposta:
             "actualZone": {
               "zoneReference": "Montanha"
             },
+            "actualArea": {
+              "areaReference": "Montanha 1",
+              "areaRowMaxSize": 5,
+              "areaColumnMaxSize": 5
+            },
             "bag": {
               "edges": [
                 {
                   "node": {
-                    "description": "Fita isolante mais poderosa do universo",
-                    "id": "SXRlbVR5cGU6MQ==",
-                    "name": "Silvertape"
+                    "item": {
+                      "name": "Silvertape"
+                    },
+                    "stock": 13
                   }
                 }
               ]
-            },
-            "discordId": "foo",
-            "expEarned": 0,
-            "id": "UHJvZmlsZVR5cGU6MQ==",
-            "isDead": false,
-            "life": 100
+            }
           }
         },
         {
           "node": {
-            "actualArea": null,
-            "actualPosition": null,
-            "actualZone": null,
-            "bag": {
-              "edges": []
-            },
+            "id": "UHJvZmlsZVR5cGU6Mg==",
             "discordId": "baz",
             "expEarned": 0,
-            "id": "UHJvZmlsZVR5cGU6Mg==",
             "isDead": false,
-            "life": 100
+            "life": 100,
+            "actualPosition": null,
+            "actualZone": null,
+            "actualArea": null,
+            "bag": {
+              "edges": [
+                {
+                  "node": {
+                    "item": {
+                      "name": "Silvertape"
+                    },
+                    "stock": 16
+                  }
+                }
+              ]
+            }
           }
         },
         {
           "node": {
-            "actualArea": null,
-            "actualPosition": null,
-            "actualZone": null,
-            "bag": {
-              "edges": []
-            },
+            "id": "UHJvZmlsZVR5cGU6Mw==",
             "discordId": "spam",
             "expEarned": 0,
-            "id": "UHJvZmlsZVR5cGU6Mw==",
             "isDead": false,
-            "life": 100
+            "life": 100,
+            "actualPosition": null,
+            "actualZone": null,
+            "actualArea": null,
+            "bag": {
+              "edges": []
+            }
           }
         }
       ]
@@ -190,13 +201,13 @@ Retorna a listagem de items cadastrados no DB
 Exemplo de requisição:
 
 ```js
-query{
+query itens{
   items{
     edges{
       node{
-        id
         name
         description
+        weight
       }
     }
   }
@@ -212,9 +223,72 @@ Resposta:
       "edges": [
         {
           "node": {
-            "id": "SXRlbVR5cGU6MQ==",
-            "name": "Silvertape",
-            "description": "Fita isolante mais poderosa do universo"
+            "name": "Água limpa",
+            "description": "Potável - Usada para fabricação de remédios",
+            "weight": 1
+          }
+        },
+        {
+          "node": {
+            "name": "Alumínio",
+            "description": "Minério bruto - usado para reparos",
+            "weight": 5
+          }
+        },
+        {
+          "node": {
+            "name": "Carvão",
+            "description": "Minério - usado em fogueiras para asar animais de caça e peixes",
+            "weight": 1
+          }
+        },
+        {
+          "node": {
+            "name": "Cipó",
+            "description": "Item para construção da bancada de trabalho, armadilhas, lanças e reparos no compartimento de carga",
+            "weight": 1
+          }
+        },
+        {
+          "node": {
+            "name": "Cipó Resistente",
+            "description": "Item para construção de armadilhas, lanças são 15% melhores, serve para reparos no compartimento de carga",
+            "weight": 2
+          }
+        },
+        {
+          "node": {
+            "name": "Cobre",
+            "description": "Minério bruto - usado para reparos e construção",
+            "weight": 5
+          }
+        },
+        {
+          "node": {
+            "name": "Estanho",
+            "description": "Minério bruto - usado para reparos e construção",
+            "weight": 5
+          }
+        },
+        {
+          "node": {
+            "name": "Ferro",
+            "description": "Minério bruto - usado para reparos e construção",
+            "weight": 5
+          }
+        },
+        {
+          "node": {
+            "name": "Madeira",
+            "description": "Item para construção da bancada de trabalho, armadilhas, lanças e escudos",
+            "weight": 3
+          }
+        },
+        {
+          "node": {
+            "name": "Ouro",
+            "description": "Minério bruto - usado para reparos e construção",
+            "weight": 5
           }
         }
       ]
