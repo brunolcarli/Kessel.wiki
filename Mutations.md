@@ -158,3 +158,66 @@ Resposta:
   }
 }
 ```
+
+<hr />
+
+## setPlayerPosition
+
+Define a coordenada de localização do jogador em uma determinada área
+
+**Inputs**:
+
+- `areaReference` : **String** : **Obrigatório**
+- `discordId` : **String** : **Obrigatório**
+- `xCoord` : **Int** : **Obrigatório**
+- `yCoord` : **Int** : **Obrigatório**
+
+Exemplo de requisição:
+
+```js
+mutation set_pos{
+  setPlayerPosition(input:{
+    areaReference: "grande carvalho"
+    discordId: "<@!521431723272175656>"
+    xCoord: 2
+    yCoord: 3
+  }){
+    profile{
+      actualPosition
+      actualZone{
+        zoneReference
+      }
+      actualArea{
+        areaReference
+        areaRowMaxSize
+        areaColumnMaxSize
+      }
+    }
+  }
+}
+```
+
+Resposta:
+
+```json
+{
+  "data": {
+    "setPlayerPosition": {
+      "profile": {
+        "actualPosition": [
+          2,
+          3
+        ],
+        "actualZone": {
+          "zoneReference": "floresta"
+        },
+        "actualArea": {
+          "areaReference": "grande carvalho",
+          "areaRowMaxSize": 6,
+          "areaColumnMaxSize": 5
+        }
+      }
+    }
+  }
+}
+```
